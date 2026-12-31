@@ -1,0 +1,25 @@
+{
+  "name": "foodacharya-consulting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "test:sales": "python scripts/prepare-complete.py && npm run build:assets && node scripts/test-sales.mjs",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply foodacharya-db --local",
+    "dev": "npm run build:assets && wrangler dev",
+    "deploy": "npm run build:assets && wrangler deploy"
+  },
+  "dependencies": {
+    "@mcp-b/global": "^7.0.0",
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "sharp": "^0.35.5",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.173.1"
+  }
+}

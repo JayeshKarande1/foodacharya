@@ -1,0 +1,25 @@
+.cover {
+  --shade:#452365;
+  --light:#ffda7d;
+  flex:none;
+  width:106px;
+  height:145px;
+  padding:19px 8px 0 15px;
+  background:linear-gradient(90deg,#0003 5px,#fff2 6px,transparent 8px),var(--shade);
+  box-shadow:0 2px #fff,0 4px #d1c7da,0 6px var(--shade),0 10px 14px #290b4226;
+  border-radius:3px 8px 8px 3px;
+  overflow:hidden;
+  position:relative;
+  color:white;
+  font: bold 13px/1.1 Georgia,serif;
+  letter-spacing:-.04em;
+}
+.cover[data-pack="business-checklists"] { --shade:#14524c; --light:#a9efd5; }
+.cover[data-pack="operations"] { --shade:#253f78; --light:#aecbfd; }
+.cover[data-pack="horeca"] { --shade:#973f2c; --light:#ffd19c; }
+.cover::before { content:"FOODAACHARYA"; display:block; font:700 7px system-ui; color:var(--light); margin-bottom:13px; letter-spacing:.06em; }
+.cover::after {
+  content:""; position:absolute; inset:48% 0 0;
+  background:repeating-radial-gradient(circle at 88% 118%,var(--light) 0 2px,transparent 3px 9px);
+  clip-path:polygon(0 88%,100% 0,100% 100%,0 100%);
+}

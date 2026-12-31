@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Panel — Paid Resources | FOODAACHARYA</title>
+    <link rel="icon" type="image/png" href="/assets/foodacharya-logo.png" />
+    <style>
+      :root {
+        --purple: #2e104d;
+        --deep: #1b0830;
+        --gold: #f2c652;
+        --gold-hover: #f9d97d;
+        --cream: #f7f4ef;
+        --lavender: #efeaf7;
+        --surface: #fcfbfe;
+        --ink: #1e112e;
+        --muted: #574a68;
+        --border: #cfc4de;
+        --error: #b3261e;
+        --error-bg: #fceeee;
+        --valid: #18794e;
+        --valid-bg: #eaf7f0;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--surface);
+        font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1200px, calc(100% - 2.5rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        background: #fff;
+        color: var(--purple);
+        border-bottom: 1px solid #ddd3ec;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .nav-bar {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding-block: 0.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        gap: 0.7rem;
+        align-items: center;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 39px;
+        border-radius: 9px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 0.55rem 0.95rem;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-gold { background: var(--gold); color: var(--deep); }
+      .btn-gold:hover:not(:disabled) { background: var(--gold-hover); }
+      .btn-purple { background: var(--purple); color: #fff; }
+      .btn-purple:hover:not(:disabled) { background: var(--deep); }
+      .btn-outline { background: #fff; color: var(--purple); border-color: var(--border); }
+      .btn-outline:hover:not(:disabled) { background: var(--lavender); }
+      .btn-danger { background: var(--error-bg); color: var(--error); border-color: #f2c2be; }
+      .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.82rem; border-radius: 8px; }
+
+      main {
+        padding: 2rem 0 4rem;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.35rem;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 8px 24px rgba(46, 16, 77, 0.04);
+      }
+
+      .card h2, .card h3 {
+        margin-top: 0;
+        color: var(--purple);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .form-group label {
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        padding: 0.58rem 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font: inherit;
+        background: #fff;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .tab-btn {
+        background: #fff;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--purple);
+        color: #fff;
+        border-color: var(--purple);
+      }
+
+      .alert {
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .alert-error { background: var(--error-bg); color: var(--error); border: 1px solid #f2c2be; }
+      .alert-info { background: var(--lavender); color: var(--purple); border: 1px solid var(--border); }
+      .alert-success { background: var(--valid-bg); color: var(--valid); border: 1px solid #b8e3cb; }
+
+      .pill {
+        display: inline-block;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .pill-pub { background: var(--valid-bg); color: var(--valid); }
+      .pill-draft { background: var(--cream); color: var(--muted); }
+      .pill-view { background: #f3ecfb; color: var(--purple); }
+      .pill-dl { background: var(--valid-bg); color: var(--valid); }
+
+      .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        margin-bottom: 0.6rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 0.65rem 0.6rem;
+        border-bottom: 1px solid #e7dff2;
+      }
+
+      th {
+        color: var(--purple);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="wrap nav-bar">
+        <a class="brand" href="/">
+          <img class="brand-logo" src="/assets/foodacharya-logo.png" alt="FOODAACHARYA logo" />
+          <span>FOODAACHARYA Admin</span>
+        </a>
+        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+          <a class="btn btn-outline btn-sm" href="/portal">View User Portal</a>
+          <a class="btn btn-outline btn-sm" href="/">Home</a>
+          <span id="adminEmailBadge" style="font-size:0.86rem; color:var(--muted); font-weight:700;"></span>
+          <button id="logoutBtn" class="btn btn-outline btn-sm hidden" type="button">Sign Out</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div id="globalAlert" class="alert hidden"></div>
+
+      <!-- Login Card (shown when not signed in as admin) -->
+      <section id="loginSection" class="card" style="max-width:480px; margin:2rem auto;">
+        <h2>Admin Sign In</h2>
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Sign in with an email listed in <code>ADMIN_EMAILS</code> using a 6-digit Email OTP.
+        </p>
+        <div id="authAlert" class="alert hidden"></div>
+        <form id="otpRequestForm">
+          <div class="form-group">
+            <label for="adminEmailInput">Admin Email</label>
+            <input id="adminEmailInput" type="email" required value="foodaacharya@gmail.com" />
+          </div>
+          <button class="btn btn-purple" id="sendOtpBtn" type="submit">Send Verification Code</button>
+        </form>
+        <form id="otpVerifyForm" class="hidden" style="margin-top:1rem;">
+          <div class="form-group">
+            <label for="adminOtpInput">6-Digit OTP</label>
+            <input id="adminOtpInput" type="text" maxlength="6" pattern="\d{6}" required />
+          </div>
+          <button class="btn btn-gold" id="verifyOtpBtn" type="submit">Verify &amp; Enter Admin</button>
+        </form>
+      </section>
+
+      <!-- Forbidden Card (shown if signed in as non-admin) -->
+      <section id="forbiddenSection" class="card hidden" style="max-width:520px; margin:2rem auto;">
+        <h2>Admin Access Required</h2>
+        <p id="forbiddenMsg" style="color:var(--muted);"></p>
+        <button id="forbiddenLogoutBtn" class="btn btn-purple" type="button">Sign Out &amp; Switch Account</button>
+      </section>
+
+      <!-- Admin Workspace -->
+      <section id="adminWorkspace" class="hidden">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabPacks" type="button">Manage Packs &amp; Files</button>
+          <button class="tab-btn" id="tabOrders" type="button">Orders &amp; Manual Access</button>
+        </div>
+
+        <div id="packsTab">
+          <div class="card">
+            <h3>Create New Paid Pack</h3>
+            <form id="createPackForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="packTitle">Pack Title</label>
+                  <input id="packTitle" required placeholder="e.g. FSSAI Schedule 4 Audit Kit" />
+                </div>
+                <div class="form-group">
+                  <label for="packPrice">Price (₹ INR)</label>
+                  <input id="packPrice" type="number" min="1" step="1" required value="100" />
+                </div>
+                <div class="form-group">
+                  <label for="packSlug">Slug (optional)</label>
+                  <input id="packSlug" placeholder="fssai-schedule-4-kit" />
+                </div>
+                <div class="form-group">
+                  <strong>Lifetime access with purchase</strong>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="packDescription">Description</label>
+                <textarea id="packDescription" rows="2" placeholder="What is included in this pack..."></textarea>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-weight:600;">
+                <input id="packPublished" type="checkbox" checked />
+                Publish immediately to portal
+              </label>
+              <div>
+                <button class="btn btn-gold" type="submit">Create Pack</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="adminPacksList"></div>
+        </div>
+
+        <div id="ordersTab" class="hidden">
+          <div class="card">
+            <h3>Grant Pack Access Manually</h3>
+            <form id="grantForm" class="grid-2" style="align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="grantEmail">Customer Email</label>
+                <input id="grantEmail" type="email" required placeholder="customer@example.com" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="grantPackSelect">Select Pack</label>
+                <select id="grantPackSelect" required></select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="grantValidity">Validity Days (blank = pack default)</label>
+                <input id="grantValidity" type="number" min="1" placeholder="Default" />
+              </div>
+              <div>
+                <button class="btn btn-purple" type="submit">Grant Access</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Recent Orders</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Pack</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const state = {
+        user: null,
+        packs: [],
+        orders: [],
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showAlert(id, msg, type = 'info') {
+        const box = el(id);
+        if (!msg) {
+          box.className = 'alert hidden';
+          box.textContent = '';
+          return;
+        }
+        box.className = `alert alert-${type}`;
+        box.textContent = msg;
+      }
+
+      async function apiFetch(url, options = {}) {
+        const res = await fetch(url, { credentials: 'include', ...options });
+        const ct = res.headers.get('content-type') || '';
+        const data = ct.includes('application/json') ? await res.json() : null;
+        if (!res.ok) {
+          throw new Error((data && data.error) || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      function formatSize(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function renderPacks() {
+        const container = el('adminPacksList');
+        const select = el('grantPackSelect');
+        container.innerHTML = '';
+        select.innerHTML = '';
+
+        if (!state.packs.length) {
+          container.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted);">No packs created yet.</p></div>';
+          return;
+        }
+
+        for (const pack of state.packs) {
+          const opt = document.createElement('option');
+          opt.value = pack.id;
+          opt.textContent = `${pack.title} (₹${pack.priceInr})`;
+          select.appendChild(opt);
+
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const top = document.createElement('div');
+          top.style.display = 'flex';
+          top.style.justifyContent = 'space-between';
+          top.style.alignItems = 'flex-start';
+          top.style.gap = '1rem';
+          top.style.flexWrap = 'wrap';
+          top.style.marginBottom = '0.9rem';
+
+          const titleArea = document.createElement('div');
+          const h3 = document.createElement('h3');
+          h3.style.marginBottom = '0.25rem';
+          h3.textContent = `${pack.title} — ₹${pack.priceInr}`;
+          if (!pack.priceInr) h3.textContent = pack.title + ' — Price required';
+          const meta = document.createElement('div');
+          meta.style.fontSize = '0.86rem';
+          meta.style.color = 'var(--muted)';
+          meta.innerHTML = `Slug: <code>${pack.slug}</code> • ${
+            'Lifetime access'
+          } `;
+          const pubPill = document.createElement('span');
+          pubPill.className = `pill ${pack.isPublished ? 'pill-pub' : 'pill-draft'}`;
+          pubPill.textContent = pack.isPublished ? 'Published' : 'Draft';
+          meta.appendChild(pubPill);
+          titleArea.append(h3, meta);
+
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '0.5rem';
+
+          const togglePubBtn = document.createElement('button');
+          togglePubBtn.type = 'button';
+          togglePubBtn.className = 'btn btn-outline btn-sm';
+          togglePubBtn.textContent = pack.isPublished ? 'Unpublish' : 'Publish';
+          togglePubBtn.addEventListener('click', async () => {
+            await apiFetch(`/api/admin/packs/${pack.id}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ isPublished: !pack.isPublished }),
+            });
+            await loadAdminData();
+          });
+
+          const delPackBtn = document.createElement('button');
+          delPackBtn.type = 'button';
+          delPackBtn.className = 'btn btn-danger btn-sm';
+          delPackBtn.textContent = 'Delete Pack';
+          delPackBtn.addEventListener('click', async () => {
+            if (!confirm(`Delete "${pack.title}" and all its files?`)) return;
+            await apiFetch(`/api/admin/packs/${pack.id}`, { method: 'DELETE' });
+            showAlert('globalAlert', `Deleted pack "${pack.title}".`, 'success');
+            await loadAdminData();
+          });
+
+          const editPrice = document.createElement('button');
+          editPrice.className = 'btn btn-outline btn-sm';
+          editPrice.textContent = 'Set price';
+          editPrice.onclick = async () => {
+            const price = prompt('Price in whole rupees', pack.priceInr || '');
+            if (!price) return;
+            if (!Number.isSafeInteger(+price) || +price < 1) return alert('Enter at least one rupee.');
+            await apiFetch('/api/admin/packs/' + pack.id, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({priceInr:+price})});
+            await loadAdminData();
+          };
+          togglePubBtn.disabled = !pack.priceInr;
+          actions.style.flexWrap = 'wrap';
+          actions.append(editPrice, togglePubBtn, delPackBtn);
+          top.append(titleArea, actions);
+          card.appendChild(top);
+
+          // Items list
+          if (pack.items && pack.items.length) {
+            for (const item of pack.items) {
+              const row = document.createElement('div');
+              row.className = 'item-row';
+
+              const left = document.createElement('div');
+              const t = document.createElement('div');
+              t.style.fontWeight = '700';
+              t.textContent = item.title;
+              const sub = document.createElement('div');
+              sub.style.fontSize = '0.82rem';
+              sub.style.color = 'var(--muted)';
+              sub.textContent = `${item.itemType.toUpperCase()} • ${formatSize(item.fileSize)} `;
+              const pill = document.createElement('span');
+              pill.className = `pill ${item.allowDownload ? 'pill-dl' : 'pill-view'}`;
+              pill.textContent = item.allowDownload ? 'Downloadable' : 'View Only (Non-Downloadable)';
+              sub.appendChild(pill);
+              left.append(t, sub);
+
+              const right = document.createElement('div');
+              right.style.display = 'flex';
+              right.style.gap = '0.45rem';
+              right.style.flexWrap = 'wrap';
+
+              const toggleDlBtn = document.createElement('button');
+              toggleDlBtn.type = 'button';
+              toggleDlBtn.className = 'btn btn-outline btn-sm';
+              toggleDlBtn.hidden = ['xlsx','pptx'].includes(item.itemType);
+              toggleDlBtn.textContent = item.allowDownload ? 'Make View-Only' : 'Allow Download';
+              toggleDlBtn.addEventListener('click', async () => {
+                await apiFetch(`/api/admin/packs/${pack.id}/items/${item.id}`, {
+                  method: 'PATCH',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ allowDownload: !item.allowDownload }),
+                });
+                await loadAdminData();
+              });
+
+              const delItemBtn = document.createElement('button');
+              delItemBtn.type = 'button';
+              delItemBtn.className = 'btn btn-danger btn-sm';
+              delItemBtn.textContent = 'Delete';
+              delItemBtn.addEventListener('click', async () => {
+                await apiFetch(`/api/admin/packs/${pack.id}/items/${item.id}`, {
+                  method: 'DELETE',
+                });
+                await loadAdminData();
+              });
+
+              right.append(toggleDlBtn, delItemBtn);
+              row.append(left, right);
+              card.appendChild(row);
+            }
+          } else {
+            const p = document.createElement('p');
+            p.style.fontSize = '0.88rem';
+            p.style.color = 'var(--muted)';
+            p.textContent = 'No files uploaded to this pack yet.';
+            card.appendChild(p);
+          }
+
+          // Upload form
+          const uploadForm = document.createElement('form');
+          uploadForm.style.marginTop = '1rem';
+          uploadForm.style.paddingTop = '0.9rem';
+          uploadForm.style.borderTop = '1px dashed var(--border)';
+          uploadForm.innerHTML = `
+            <div style="font-weight:700; color:var(--purple); margin-bottom:0.6rem; font-size:0.92rem;">
+              Upload resource to this Pack
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>File (XLSX, PPTX, PDF, JPG, PNG, WEBP — max 10 MB)</label>
+                <input name="file" type="file" accept=".xlsx,.pptx,.pdf,image/jpeg,image/png,image/webp" required />
+              </div>
+              <div class="form-group">
+                <label>Display Title</label>
+                <input name="title" type="text" placeholder="e.g. Hygiene Checklist PDF" required />
+              </div>
+              <div class="form-group">
+                <label>Access Mode</label>
+                <select name="allowDownload">
+                  <option value="false">View Only in App (Non-Downloadable)</option>
+                  <option value="true">View + Downloadable</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Short Note (optional)</label>
+                <input name="description" type="text" placeholder="Optional description" />
+              </div>
+            </div>
+            <button class="btn btn-purple btn-sm" type="submit">Upload File</button>
+          `;
+
+          uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = uploadForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading...';
+            try {
+              const fd = new FormData(uploadForm);
+              const res = await fetch(`/api/admin/packs/${pack.id}/items`, {
+                method: 'POST',
+                credentials: 'include',
+                body: fd,
+              });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error || 'Upload failed');
+              showAlert('globalAlert', `Uploaded "${data.item.title}" successfully.`, 'success');
+              await loadAdminData();
+            } catch (err) {
+              showAlert('globalAlert', err.message, 'error');
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Upload File';
+            }
+          });
+
+          card.appendChild(uploadForm);
+          container.appendChild(card);
+        }
+      }
+
+      function renderOrders() {
+        const tbody = el('ordersTableBody');
+        tbody.innerHTML = '';
+        if (!state.orders.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">No orders yet.</td></tr>';
+          return;
+        }
+        for (const o of state.orders) {
+          const tr = document.createElement('tr');
+          const d = new Date(o.paid_at || o.created_at).toLocaleString('en-IN');
+          tr.innerHTML = `
+            <td></td>
+            <td></td>
+            <td>₹${Math.round(o.amount_paise / 100)}</td>
+            <td><span class="pill ${o.status === 'paid' ? 'pill-pub' : 'pill-draft'}">${o.status}</span></td>
+            <td><code>${o.razorpay_order_id}</code></td>
+            <td>${d}</td>
+          `;
+          tr.cells[0].textContent = o.user_email;
+          tr.cells[1].textContent = o.pack_title;
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function loadAdminData() {
+        const [packsData, ordersData] = await Promise.all([
+          apiFetch('/api/admin/packs'),
+          apiFetch('/api/admin/orders'),
+        ]);
+        state.packs = packsData.packs || [];
+        state.orders = ordersData.orders || [];
+        renderPacks();
+        renderOrders();
+      }
+
+      async function checkSession() {
+        const me = await apiFetch('/api/auth/me');
+        state.user = me.user;
+
+        if (!state.user) {
+          el('loginSection').classList.remove('hidden');
+          el('forbiddenSection').classList.add('hidden');
+          el('adminWorkspace').classList.add('hidden');
+          el('logoutBtn').classList.add('hidden');
+          el('adminEmailBadge').textContent = '';
+          return;
+        }
+
+        el('adminEmailBadge').textContent = state.user.email;
+        el('logoutBtn').classList.remove('hidden');
+        el('loginSection').classList.add('hidden');
+
+        if (state.user.role !== 'admin') {
+          el('forbiddenSection').classList.remove('hidden');
+          el('adminWorkspace').classList.add('hidden');
+          el('forbiddenMsg').textContent = `Signed in as ${state.user.email}, which is not configured as an admin in ADMIN_EMAILS.`;
+          return;
+        }
+
+        el('forbiddenSection').classList.add('hidden');
+        el('adminWorkspace').classList.remove('hidden');
+        await loadAdminData();
+      }
+
+      el('otpRequestForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = el('adminEmailInput').value.trim();
+        el('sendOtpBtn').disabled = true;
+        showAlert('authAlert', '');
+        try {
+          const data = await apiFetch('/api/auth/request-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          el('otpVerifyForm').classList.remove('hidden');
+          if (data.devOtp) {
+            el('adminOtpInput').value = data.devOtp;
+            showAlert('authAlert', `Dev Mode OTP: ${data.devOtp}`, 'info');
+          } else {
+            showAlert('authAlert', 'Verification code sent to your email.', 'success');
+          }
+        } catch (err) {
+          showAlert('authAlert', err.message, 'error');
+        } finally {
+          el('sendOtpBtn').disabled = false;
+        }
+      });
+
+      el('otpVerifyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = el('adminEmailInput').value.trim();
+        const code = el('adminOtpInput').value.trim();
+        el('verifyOtpBtn').disabled = true;
+        try {
+          await apiFetch('/api/auth/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code }),
+          });
+          await checkSession();
+        } catch (err) {
+          showAlert('authAlert', err.message, 'error');
+        } finally {
+          el('verifyOtpBtn').disabled = false;
+        }
+      });
+
+      async function doLogout() {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+        await checkSession();
+      }
+
+      el('logoutBtn').addEventListener('click', doLogout);
+      el('forbiddenLogoutBtn').addEventListener('click', doLogout);
+
+      el('tabPacks').addEventListener('click', () => {
+        el('tabPacks').classList.add('active');
+        el('tabOrders').classList.remove('active');
+        el('packsTab').classList.remove('hidden');
+        el('ordersTab').classList.add('hidden');
+      });
+
+      el('tabOrders').addEventListener('click', () => {
+        el('tabOrders').classList.add('active');
+        el('tabPacks').classList.remove('active');
+        el('ordersTab').classList.remove('hidden');
+        el('packsTab').classList.add('hidden');
+      });
+
+      el('createPackForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/admin/packs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title: el('packTitle').value.trim(),
+              slug: el('packSlug').value.trim() || undefined,
+              description: el('packDescription').value.trim(),
+              priceInr: Number(el('packPrice').value),
+              isPublished: el('packPublished').checked,
+            }),
+          });
+          el('createPackForm').reset();
+          el('packPrice').value = '100';
+          el('packPublished').checked = true;
+          showAlert('globalAlert', 'Pack created successfully!', 'success');
+          await loadAdminData();
+        } catch (err) {
+          showAlert('globalAlert', err.message, 'error');
+        }
+      });
+
+      el('grantForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const email = el('grantEmail').value.trim();
+          const packId = el('grantPackSelect').value;
+          const val = el('grantValidity').value;
+          await apiFetch('/api/admin/entitlements/grant', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              packId,
+              validityDays: val ? Number(val) : undefined,
+            }),
+          });
+          el('grantForm').reset();
+          showAlert('globalAlert', `Granted pack access to ${email}.`, 'success');
+        } catch (err) {
+          showAlert('globalAlert', err.message, 'error');
+        }
+      });
+
+      checkSession().catch((err) => showAlert('globalAlert', err.message, 'error'));
+    </script>
+  </body>
+</html>

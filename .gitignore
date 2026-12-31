@@ -4,3 +4,8 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+node_modules/
+
+# Paid originals stay outside the repository and static build
+/private/

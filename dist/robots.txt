@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /api/packs$
+Disallow: /api/
+
+Sitemap: https://foodaacharya.in/sitemap.xml

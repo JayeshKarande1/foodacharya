@@ -1,12 +1,31 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "foodacharya",
-  "compatibility_date": "2026-11-10",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-13",
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "foodacharya-db",
+      "database_id": "7f90d33d-8738-4160-9778-7b1c1a93f5e7",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ADMIN_EMAILS": "foodaacharya@gmail.com",
+    "EMAIL_FROM": "FOODAACHARYA <noreply@foodaacharya.in>",
+    "DEV_MODE": "false"
   },
   "routes": [
     { "pattern": "foodaacharya.in", "custom_domain": true },
