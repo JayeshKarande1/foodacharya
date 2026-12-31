@@ -2463,3 +2463,5 @@ dialog#video-player-dialog[data-aspect="portrait"] .video-frame-host {
   .sign-showcase .wrap { grid-template-columns:1fr; }
   .poster-samples a { font-size:clamp(.78rem,2.7vw,.95rem); overflow-wrap:anywhere; }
 }
+
+.poster-samples img { -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none }

@@ -653,6 +653,7 @@
         display: none !important;
       }
     </style>
+    <link rel="stylesheet" href="/assets/samples.css">
   </head>
   <body>
     <header class="site-header">
@@ -892,6 +893,16 @@
       </div>
     </div>
 
+    <dialog id="fileSample" aria-labelledby="sampleTitle">
+      <header>
+        <div><small>File preview &nbsp;·&nbsp; <span id="sampleMeta"></span></small><h2 id="sampleTitle"></h2></div>
+        <form method="dialog"><button class="btn btn-sm btn-outline" autofocus>Close</button></form>
+      </header>
+      <div id="sampleBody" tabindex="0"></div>
+      <footer><span id="sampleNote"></span><button class="btn btn-gold" id="sampleBuy"></button></footer>
+    </dialog>
+    <script src="/assets/protect-previews.js"></script>
+    <script src="/assets/samples.js"></script>
     <script src="/assets/pack-cover.js"></script>
     <script>
       const state = {
@@ -1103,7 +1114,7 @@
         panel.innerHTML = '<p style="margin:0;color:var(--muted);">Loading pack contents...</p>';
 
         try {
-          const data = await apiFetch(`/api/packs/${encodeURIComponent(packId)}`);
+          const [data, samples] = await Promise.all([apiFetch(`/api/packs/${encodeURIComponent(packId)}`), fileSamples]);
           if (state.selectedPackId !== packId) return;
           const { pack, items } = data;
 
@@ -1170,6 +1181,7 @@
           list.className = 'items-list';
 
           for (const item of items) {
+            const sample = samples[item.id.replace(/^complete-/, '')];
             const row = document.createElement('div');
             row.className = 'item-row';
 
@@ -1184,9 +1196,10 @@
             subRow.className = 'item-sub';
             const typeSpan = document.createElement('span');
             typeSpan.textContent = `${item.itemType.toUpperCase()} • ${formatSize(item.fileSize)}`;
+            if (sample) typeSpan.textContent += ' • ' + sample.label;
             const permSpan = document.createElement('span');
             permSpan.className = `perm-pill ${item.allowDownload ? 'perm-dl' : 'perm-view'}`;
-            permSpan.textContent = item.allowDownload ? 'Downloadable' : 'View online';
+            permSpan.textContent = item.allowDownload ? (pack.owned ? 'Downloadable' : 'Download after purchase') : 'View online';
             subRow.append(typeSpan, permSpan);
 
             info.append(title, subRow);
@@ -1202,13 +1215,21 @@
             btns.style.display = 'flex';
             btns.style.gap = '0.5rem';
 
+            if (sample) {
+              const peek = document.createElement('button');
+              peek.className = 'btn btn-outline btn-sm sample-btn';
+              peek.textContent = 'Preview';
+              peek.setAttribute('aria-haspopup','dialog');
+              peek.onclick = () => showSample(item, sample, pack);
+              btns.append(peek);
+            }
             if (pack.owned) {
               const openBtn = document.createElement('button');
               openBtn.type = 'button';
               openBtn.className = 'btn btn-purple btn-sm';
               openBtn.textContent = 'Open in App';
               openBtn.addEventListener('click', () => openProtectedViewer(pack.id, item));
-              if (['pdf','image'].includes(item.itemType)) btns.appendChild(openBtn);
+              if (item.itemType === 'pdf' || (item.itemType === 'image' && (pack.id !== 'complete' || !item.allowDownload))) btns.appendChild(openBtn);
 
               if (item.allowDownload) {
                 const dlLink = document.createElement('a');
@@ -1217,7 +1238,7 @@
                 dlLink.textContent = 'Download';
                 btns.appendChild(dlLink);
               }
-            } else {
+            } else if (!sample) {
               const lockTag = document.createElement('span');
               lockTag.style.fontSize = '0.85rem';
               lockTag.style.fontWeight = '700';

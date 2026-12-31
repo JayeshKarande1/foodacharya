@@ -1,0 +1,44 @@
+#fileSample { width:min(690px,94vw); padding:0; border:0; border-radius:20px; color:var(--ink); box-shadow:0 22px 80px #15052944; max-height:92dvh; }
+#fileSample[open] { display:flex; flex-direction:column }
+#fileSample::backdrop { background:rgba(28,12,46,.58); backdrop-filter:blur(3px) }
+#fileSample header, #fileSample footer { display:flex; justify-content:space-between; align-items:center; padding:20px 24px; gap:14px }
+#fileSample header { align-items:flex-start }
+#fileSample small { color:#77479b; font-size:12px; font-weight:750; letter-spacing:.1em; text-transform:uppercase }
+#sampleTitle { margin:5px 0 0; font-size:1.22rem }
+#fileSample footer { color:var(--muted); font-size:.9rem; flex-wrap:wrap }
+#sampleBuy[hidden] { display:none }
+#sampleBody { overflow:auto; background:#f5f1fa; padding:22px; counter-reset:sample; user-select:none }
+#sampleBody img { display:block; width:100%; max-height:52dvh; object-fit:contain; margin:auto }
+#sampleBody h3 { margin:0 0 12px; font-size:1rem; color:var(--purple) }
+#sampleBody p { margin:0; line-height:1.5 }
+#sampleBody[data-kind=xlsx] p { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; background:white; font-size:.94rem; border-bottom:1px solid #eee7f5 }
+#sampleBody[data-kind=xlsx] p::before { counter-increment:sample; content:counter(sample,decimal-leading-zero); color:#137758; font-weight:700 }
+#sampleBody[data-kind=pptx] { background:var(--purple); color:white; padding:36px }
+#sampleBody[data-kind=pptx] small { color:var(--gold) }
+#sampleBody[data-kind=pptx] h3 { color:white; font-size:1.5rem; margin:12px 0 }
+.sign img, #signImage, #sampleBody img { -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none }
+.item-info { flex:1 1 250px }
+@media(max-width:560px){
+  #fileSample header,#fileSample footer,#sampleBody { padding:14px }
+  #sampleTitle { font-size:1.05rem }
+  #sampleBody[data-kind=xlsx] p { padding:10px; gap:9px; font-size:.87rem }
+  #sampleBuy { width:100% }
+}
+#sampleBody[data-kind=pdf] > img { max-height:none }
+#sampleBody[data-kind=pdf] { padding:12px 18px }
+#sampleBody .locked-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px }
+.locked-strip > div { position:relative; overflow:hidden; border-radius:9px; background:#fff; display:grid; place-items:center; height:94px }
+#sampleBody .locked-strip img { position:absolute; height:100%; object-fit:cover; opacity:.8 }
+.locked-strip div span { display:flex; gap:7px; align-items:center; color:white; background:#2e104de8; padding:6px 12px; font-weight:600; font-size:13px; border-radius:24px; z-index:1 }
+.locked-strip div span::before { content:""; width:14px; height:16px; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='%23ffe095' stroke-width='2'%3E%3Crect x='3' y='9' width='14' height='11' rx='2'/%3E%3Cpath d='M6 9V6a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") }
+#sampleBody .locked-rows { grid-template-columns:1fr; background:white; padding:14px; gap:14px; margin-top:2px }
+.locked-rows span { display:block; height:10px; background:linear-gradient(90deg,#137758 3%,transparent 3% 7%,#574a68 7% 75%, transparent 75% 77%,#574a68 77%); filter:blur(5px); opacity:.45 }
+.locked-rows span:nth-child(2) { width:82% }
+.locked-rows span:last-child { width:64% }
+@media(max-width:560px){
+  #sampleBody .locked-strip { gap:6px }
+  .locked-strip > div { height:72px }
+  .locked-strip div span { font-size:11px; padding:5px 7px; gap:4px }
+  #sampleBody[data-kind=pptx] { padding:18px }
+  #sampleBody[data-kind=pdf] { padding:8px }
+}

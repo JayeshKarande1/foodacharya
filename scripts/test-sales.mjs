@@ -42,6 +42,24 @@ try {
  sqlite.exec(completeSql);
  assert.equal(sqlite.prepare("SELECT count(*) n FROM pack_items WHERE pack_id='complete'").get().n,58);
  assert.equal(readdirSync('dist/wall-signs').filter(name=>name.endsWith('.png')).length,0);
+ const samples=JSON.parse(readFileSync('dist/samples/index.json','utf8'));
+ for(const {id,item_type} of sqlite.prepare('SELECT id,item_type FROM pack_items').all()){
+   const sample=samples[id.replace(/^complete-/,'')];
+   assert.ok(sample?.label, 'Missing sample for '+id);
+   if(['pdf','pptx'].includes(item_type)){
+     assert.equal(sample.locked.length,3);
+     for(const path of sample.locked){
+       assert.match(path,/^\/samples\/[a-f0-9]+-[123]\.webp$/);
+       assert.ok(readFileSync('dist'+path).length);
+     }
+   }
+   if(['pdf','image'].includes(item_type)){
+     assert.match(sample.src,/^\/(samples|wall-signs)\/[a-f0-9]+\.webp$/);
+     assert.ok(readFileSync('dist'+sample.src).length);
+   } else {
+     assert.equal(sample.lines.length,item_type==='xlsx'?Math.floor(parseInt(sample.label)/10):1);
+   }
+ }
  const run=sql=>db.prepare(sql).run();
  const one=sql=>db.prepare(sql).first();
  const hash=createHash('sha256').update('token').digest('hex');
@@ -94,6 +112,7 @@ try {
  }
  await run("INSERT INTO entitlements VALUES ('sign-test','u','complete',NULL,1,NULL)");
  for(const {id,sort_order} of signs){
+   assert.equal((await request(signPath(id).split('?')[0])).status,400);
    const download=await request(signPath(id));
    assert.equal(download.status,200);
    assert.match(download.headers.get('content-disposition'),/attachment.*png/);

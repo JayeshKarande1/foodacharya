@@ -244,7 +244,9 @@ packsRoutes.get('/:packId/items/:itemId/content', requireAuth, async (c) => {
     return c.json({ error: 'Item not found' }, 404);
   }
 
-  if ((item.item_type === 'xlsx' || item.item_type === 'pptx') && !wantsDownload) return c.json({error:'Download required'},400);
+  const downloadOnly = item.item_type === 'xlsx' || item.item_type === 'pptx' ||
+    (packId === 'complete' && item.item_type === 'image' && item.allow_download === 1);
+  if (downloadOnly && !wantsDownload) return c.json({error:'Download required'},400);
   if (wantsDownload && item.allow_download !== 1) {
     return c.json({ error: 'Download not allowed for this file' }, 403);
   }
