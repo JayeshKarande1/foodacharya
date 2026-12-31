@@ -532,7 +532,7 @@ h1 em {
   line-height: 1.25;
 }
 
-.consultant-meta span {
+.consultant-meta > span:not(.consultant-logo-pill) {
   color: #e4d8f2;
   font-size: 0.86rem;
   line-height: 1.45;
