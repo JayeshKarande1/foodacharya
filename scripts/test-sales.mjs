@@ -53,11 +53,12 @@ try {
        assert.ok(readFileSync('dist'+path).length);
      }
    }
-   if(['pdf','image'].includes(item_type)){
+   if(item_type==='xlsx'){assert.equal(sample.shown,4);assert.ok(!sample.lines);}
+   if(['pdf','image','xlsx'].includes(item_type)){
      assert.match(sample.src,/^\/(samples|wall-signs)\/(locked-)?[a-f0-9]+\.webp$/);
      assert.ok(readFileSync('dist'+sample.src).length);
    } else {
-     assert.equal(sample.lines.length,item_type==='xlsx'?Math.floor(parseInt(sample.label)/10):1);
+     assert.equal(sample.lines.length,1);
    }
  }
  assert.deepEqual(readdirSync('dist/wall-signs').sort(),Array.from({length:10},(_,i)=> (i<2?'':'locked-')+(i+1)+'.webp').sort());

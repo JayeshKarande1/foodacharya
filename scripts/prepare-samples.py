@@ -16,6 +16,7 @@ for f in sorted((root/'migrations').glob('*.sql')):
     db.executescript(f.read_text(encoding='utf8'))
 db.executescript((root/'.wrangler/catalog.sql').read_text(encoding='utf8'))
 samples = {}
+sheets = {}
 jobs = []
 def locked(key, index, image):
     # Destroy detail before encoding. Never deliver recoverable source pixels.
@@ -41,10 +42,17 @@ for key, kind in db.execute('SELECT id,item_type FROM pack_items'):
     data = b''.join(row[0] for row in db.execute('SELECT data FROM pack_item_chunks WHERE item_id=? ORDER BY chunk_index',(key,)))
     stream = io.BytesIO(data)
     if kind == 'xlsx':
-        book = load_workbook(stream, read_only=True)
-        rows = [r for r in book.worksheets[1].values if isinstance(r[0],int)]
-        samples[key] = dict(label=f'{len(rows)} checkpoints',
-                            lines=[max((v for v in row[1:4] if isinstance(v,str)),key=len) for row in rows[:len(rows)//10]])
+        book = load_workbook(stream, data_only=True)
+        sheet = book.worksheets[1]
+        count = sum(isinstance(row[0],int) for row in sheet.values)
+        assert [sheet.cell(i,1).value for i in range(6,10)] == [1,2,3,4]
+        def rgb(color, default):
+            return '#' + color.rgb[-6:] if color and color.type=='rgb' else default
+        sheets[key] = dict(tabs=book.sheetnames, widths=[sheet.column_dimensions[c.column_letter].width for c in sheet[5]],
+            rows=[[dict(text=c.value, bold=c.font.bold, align=c.alignment.horizontal,
+                        ink=rgb(c.font.color,'#222222'), fill=rgb(c.fill.fgColor,'white') if c.fill.patternType else 'white')
+                   for c in row] for row in sheet.iter_rows(min_row=5,max_row=9)])
+        samples[key] = dict(label=f'{count} checkpoints',src='/samples/'+key+'.webp',shown=4)
     elif kind == 'pptx':
         slides = Presentation(stream).slides
         for i,slide in enumerate(list(slides)[1:5]):
@@ -65,6 +73,8 @@ for key, kind in db.execute('SELECT id,item_type FROM pack_items'):
         samples[key] = dict(label=f'{pages} pages', src='/samples/'+key+'.webp')
     if kind in ('pdf','pptx'):
         samples[key]['locked'] = [f'/samples/{key}-{i}.webp' for i in range(1,4)]
+# Screenshot only the allowed rows. The original workbook never enters the browser.
+subprocess.run(['node',str(root/'scripts/render-sheets.cjs')],input=json.dumps(sheets).encode(),check=True)
 with ThreadPoolExecutor(max_workers=4) as pool:
     list(pool.map(lambda args: pdf_sample(*args), jobs))
 for f in (root/'private/wall-signs').glob('*.png'):

@@ -11,8 +11,6 @@
 #sampleBody img { display:block; width:100%; max-height:52dvh; object-fit:contain; margin:auto }
 #sampleBody h3 { margin:0 0 12px; font-size:1rem; color:var(--purple) }
 #sampleBody p { margin:0; line-height:1.5 }
-#sampleBody[data-kind=xlsx] p { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; background:white; font-size:.94rem; border-bottom:1px solid #eee7f5 }
-#sampleBody[data-kind=xlsx] p::before { counter-increment:sample; content:counter(sample,decimal-leading-zero); color:#137758; font-weight:700 }
 #sampleBody[data-kind=pptx] { background:var(--purple); color:white; padding:36px }
 #sampleBody[data-kind=pptx] small { color:var(--gold) }
 #sampleBody[data-kind=pptx] h3 { color:white; font-size:1.5rem; margin:12px 0 }
@@ -21,7 +19,6 @@
 @media(max-width:560px){
   #fileSample header,#fileSample footer,#sampleBody { padding:14px }
   #sampleTitle { font-size:1.05rem }
-  #sampleBody[data-kind=xlsx] p { padding:10px; gap:9px; font-size:.87rem }
   #sampleBuy { width:100% }
 }
 #sampleBody[data-kind=pdf] > img { max-height:none }
@@ -41,4 +38,15 @@
   .locked-strip div span { font-size:11px; padding:5px 7px; gap:4px }
   #sampleBody[data-kind=pptx] { padding:18px }
   #sampleBody[data-kind=pdf] { padding:8px }
+}
+#fileSample:has([data-kind=xlsx]) { width:min(1120px,96vw) }
+#sampleBody[data-kind=xlsx] { padding:12px 16px 16px; background:#f1f5f3 }
+.sheet-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-size:.9rem; color:#11633c }
+.sheet-bar button { flex-shrink:0 }
+.sheet-view { overflow:auto; border:1px solid #c6d2cb; background:white }
+#sampleBody .sheet-view img { max-height:none; cursor:zoom-in }
+#sampleBody .sheet-view.expanded img { width:max(150%,1140px); cursor:zoom-out }
+@media(max-width:560px) {
+  #sampleBody[data-kind=xlsx] { padding:10px }
+  .sheet-bar { font-size:.8rem }
 }

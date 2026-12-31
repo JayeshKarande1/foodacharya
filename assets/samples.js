@@ -13,14 +13,34 @@ function showSample(item, sample, pack) {
     body.append(child);
     return child;
   }
-  if (sample.src) {
+  if (type === 'xlsx') {
+    const bar = add('div','');
+    bar.className = 'sheet-bar';
+    const label = document.createElement('strong');
+    label.textContent = 'Excel \u00b7 First ' + sample.shown + ' checkpoints';
+    const zoom = document.createElement('button');
+    zoom.className = 'btn btn-sm btn-outline';
+    const view = add('div','');
+    view.className = 'sheet-view';
+    view.tabIndex = 0;
+    const img = document.createElement('img');
+    img.src = sample.src;
+    img.alt = item.title + ', checklist rows 6 to 9';
+    img.draggable = false;
+    function setZoom(on) {
+      view.classList.toggle('expanded',on);
+      zoom.textContent = on ? 'Fit sheet' : 'Zoom in';
+      view.scrollLeft = 0;
+    }
+    zoom.onclick = img.onclick = () => setZoom(!view.classList.contains('expanded'));
+    setZoom(false);
+    bar.append(label,zoom);
+    view.append(img);
+  } else if (sample.src) {
     const img = add('img','');
     img.alt = 'Preview of ' + item.title;
     img.draggable = false;
     img.src = sample.src;
-  } else if (type === 'xlsx') {
-    add('h3','First ' + sample.lines.length + ' checkpoints');
-    sample.lines.forEach(line => add('p',line));
   } else {
     add('small','SLIDE 02');
     add('h3',sample.heading);
