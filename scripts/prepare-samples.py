@@ -68,6 +68,6 @@ for key, kind in db.execute('SELECT id,item_type FROM pack_items'):
 with ThreadPoolExecutor(max_workers=4) as pool:
     list(pool.map(lambda args: pdf_sample(*args), jobs))
 for f in (root/'private/wall-signs').glob('*.png'):
-    samples[hashlib.sha256(f.read_bytes()).hexdigest()[:24]] = dict(label='3 languages',src='/wall-signs/'+f.stem+'.webp')
+    samples[hashlib.sha256(f.read_bytes()).hexdigest()[:24]] = dict(label='3 languages',src='/wall-signs/'+('locked-' if int(f.stem)>2 else '')+f.stem+'.webp')
 assert len(samples)==58
 (out/'index.json').write_text(json.dumps(samples,ensure_ascii=False,indent=2),encoding='utf8')

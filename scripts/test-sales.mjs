@@ -54,12 +54,13 @@ try {
      }
    }
    if(['pdf','image'].includes(item_type)){
-     assert.match(sample.src,/^\/(samples|wall-signs)\/[a-f0-9]+\.webp$/);
+     assert.match(sample.src,/^\/(samples|wall-signs)\/(locked-)?[a-f0-9]+\.webp$/);
      assert.ok(readFileSync('dist'+sample.src).length);
    } else {
      assert.equal(sample.lines.length,item_type==='xlsx'?Math.floor(parseInt(sample.label)/10):1);
    }
  }
+ assert.deepEqual(readdirSync('dist/wall-signs').sort(),Array.from({length:10},(_,i)=> (i<2?'':'locked-')+(i+1)+'.webp').sort());
  const run=sql=>db.prepare(sql).run();
  const one=sql=>db.prepare(sql).first();
  const hash=createHash('sha256').update('token').digest('hex');
@@ -111,6 +112,9 @@ try {
    assert.equal((await request(signPath(id))).status,403);
  }
  await run("INSERT INTO entitlements VALUES ('sign-test','u','complete',NULL,1,NULL)");
+ const ordered=(await json('packs/complete')).items;
+ assert.equal(ordered.findIndex(item=>item.itemType==='image'),48);
+ assert.ok(ordered.slice(48).every(item=>item.itemType==='image'));
  for(const {id,sort_order} of signs){
    assert.equal((await request(signPath(id).split('?')[0])).status,400);
    const download=await request(signPath(id));

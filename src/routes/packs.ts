@@ -177,7 +177,7 @@ packsRoutes.get('/:packId', async (c) => {
     `SELECT id, pack_id, title, description, item_type, mime_type, file_size, allow_download, sort_order, created_at
      FROM pack_items
      WHERE pack_id = ?
-     ORDER BY sort_order ASC, created_at ASC`
+     ORDER BY (item_type = 'image') ASC, sort_order ASC, created_at ASC`
   )
     .bind(pack.id)
     .all<Omit<PackItemRow, 'r2_key'>>();

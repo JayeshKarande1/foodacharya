@@ -19,14 +19,14 @@
     <priority>0.9</priority>
     <image:image><image:loc>https://foodaacharya.in/wall-signs/1.webp</image:loc></image:image>
     <image:image><image:loc>https://foodaacharya.in/wall-signs/2.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/3.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/4.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/5.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/6.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/7.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/8.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/9.webp</image:loc></image:image>
-    <image:image><image:loc>https://foodaacharya.in/wall-signs/10.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-9.webp</image:loc></image:image>
+    <image:image><image:loc>https://foodaacharya.in/wall-signs/locked-10.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://foodaacharya.in/contact</loc>
